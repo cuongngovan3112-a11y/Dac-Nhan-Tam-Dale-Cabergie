@@ -1,0 +1,1054 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Đắc Nhân Tâm — Huấn Luyện Nhân Cách</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+--bg:#0B1120;--card:#1E293B;--text:#F8FAFC;--sub:#94A3B8;--accent:#F59E0B;--accent2:#D97706;
+--green:#10B981;--red:#EF4444;--blue:#3B82F6;--purple:#8B5CF6;
+--gold:#FBBF24;--border:#334155;--shadow:0 10px 25px rgba(0,0,0,.5);
+--radius:20px;--nav-h:70px;--header-h:60px;
+}
+body{font-family:'Segoe UI',system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--text);line-height:1.6;overflow-x:hidden}
+button{font-family:inherit;cursor:pointer;border:none;background:none;color:var(--text);outline:none}
+input:focus{outline:none}
+.app-header{position:fixed;top:0;left:0;right:0;height:var(--header-h);background:rgba(11,17,32,.85);backdrop-filter:blur(16px);display:flex;align-items:center;justify-content:center;z-index:100;border-bottom:1px solid rgba(255,255,255,0.05)}
+.app-header h1{font-size:18px;font-weight:700;color:var(--text);letter-spacing:-.2px}
+.app-header .score-badge{position:absolute;right:16px;display:flex;align-items:center;gap:6px;background:linear-gradient(135deg,rgba(245,158,11,0.2),rgba(217,119,6,0.1));padding:6px 14px;border-radius:20px;font-size:13px;font-weight:700;color:var(--accent); border:1px solid rgba(245,158,11,0.2); box-shadow: 0 4px 12px rgba(245,158,11,0.1)}
+.app-header .streak-badge{position:absolute;left:16px;display:flex;align-items:center;gap:4px;font-size:13px;font-weight:600;color:var(--gold)}
+.tab-content{padding:calc(var(--header-h) + 12px) 16px calc(var(--nav-h) + 20px);min-height:100vh;display:none;animation:fadeUp .35s ease}
+.tab-content.active{display:block}
+@keyframes fadeUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.bottom-nav{position:fixed;bottom:0;left:0;right:0;height:var(--nav-h);background:rgba(15,23,42,.85);backdrop-filter:blur(16px);display:flex;align-items:center;justify-content:space-around;border-top:1px solid rgba(255,255,255,0.05);z-index:100;padding-bottom:env(safe-area-inset-bottom)}
+.nav-btn{display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px 16px;border-radius:16px;transition:all .3s cubic-bezier(0.4, 0, 0.2, 1);color:var(--sub);font-size:10px;font-weight:600}
+.nav-btn svg{width:24px;height:24px;transition:all .3s cubic-bezier(0.4, 0, 0.2, 1);stroke-width:2}
+.nav-btn:hover{color:var(--text)}
+.nav-btn:nth-child(1).active{color:#F59E0B; background: rgba(245,158,11,0.1); box-shadow: 0 4px 12px rgba(245,158,11,0.15)}
+.nav-btn:nth-child(1).active svg{transform:scale(1.1) translateY(-2px); filter: drop-shadow(0 4px 6px rgba(245,158,11,0.4)); stroke-width: 2.5}
+.nav-btn:nth-child(2).active{color:#10B981; background: rgba(16,185,129,0.1); box-shadow: 0 4px 12px rgba(16,185,129,0.15)}
+.nav-btn:nth-child(2).active svg{transform:scale(1.1) translateY(-2px); filter: drop-shadow(0 4px 6px rgba(16,185,129,0.4)); stroke-width: 2.5}
+.nav-btn:nth-child(3).active{color:#3B82F6; background: rgba(59,130,246,0.1); box-shadow: 0 4px 12px rgba(59,130,246,0.15)}
+.nav-btn:nth-child(3).active svg{transform:scale(1.1) translateY(-2px); filter: drop-shadow(0 4px 6px rgba(59,130,246,0.4)); stroke-width: 2.5}
+.nav-btn:nth-child(4).active{color:#8B5CF6; background: rgba(139,92,246,0.1); box-shadow: 0 4px 12px rgba(139,92,246,0.15)}
+.nav-btn:nth-child(4).active svg{transform:scale(1.1) translateY(-2px); filter: drop-shadow(0 4px 6px rgba(139,92,246,0.4)); stroke-width: 2.5}
+.nav-btn:nth-child(5).active{color:#EF4444; background: rgba(239,68,68,0.1); box-shadow: 0 4px 12px rgba(239,68,68,0.15)}
+.nav-btn:nth-child(5).active svg{transform:scale(1.1) translateY(-2px); filter: drop-shadow(0 4px 6px rgba(239,68,68,0.4)); stroke-width: 2.5}
+
+/* Cards */
+.card{background:linear-gradient(145deg, var(--card), #161E2E);border-radius:var(--radius);padding:24px;margin-bottom:16px;box-shadow:var(--shadow);border:1px solid rgba(255,255,255,0.03);transition:.3s}
+.card:active{transform:scale(.98)}
+.card-sm{padding:16px;margin-bottom:10px}
+.section-title{font-size:20px;font-weight:700;margin-bottom:16px;color:var(--text)}
+.section-sub{font-size:13px;color:var(--sub);margin-bottom:20px}
+.tag{display:inline-block;padding:3px 10px;border-radius:20px;font-size:11px;font-weight:600;margin-right:6px;margin-bottom:6px}
+.tag-1{background:rgba(245,158,11,0.15);color:#FBBF24}
+.tag-2{background:rgba(16,185,129,0.15);color:#34D399}
+.tag-3{background:rgba(59,130,246,0.15);color:#60A5FA}
+.tag-4{background:rgba(139,92,246,0.15);color:#A78BFA}
+
+/* Progress */
+.progress-bar{height:6px;background:var(--border);border-radius:3px;overflow:hidden;margin:8px 0}
+.progress-fill{height:100%;background:linear-gradient(90deg,var(--accent),var(--gold));border-radius:3px;transition:width .6s ease}
+.stat-row{display:flex;gap:10px;margin-bottom:16px}
+.stat-box{flex:1;background:var(--card);border:1px solid var(--border);border-radius:12px;padding:14px;text-align:center}
+.stat-num{font-size:24px;font-weight:700;color:var(--accent)}
+.stat-label{font-size:11px;color:var(--sub);margin-top:2px}
+
+/* Principle cards */
+.principle-card{cursor:pointer;position:relative;overflow:hidden}
+.principle-card .p-num{position:absolute;top:16px;right:16px;width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;color:#fff}
+.principle-card h3{font-size:16px;font-weight:700;margin-bottom:6px;padding-right:40px}
+.principle-card p{font-size:13px;color:var(--sub);line-height:1.5}
+.principle-detail{display:none;margin-top:16px;padding-top:16px;border-top:1px solid var(--border)}
+.principle-detail.show{display:block;animation:fadeUp .3s ease}
+.detail-block{margin-bottom:14px}
+.detail-block h4{font-size:13px;font-weight:700;color:var(--accent);margin-bottom:6px;text-transform:uppercase;letter-spacing:.5px}
+.detail-block p,.detail-block li{font-size:14px;color:var(--text);line-height:1.6}
+.detail-block ul{padding-left:18px}
+.detail-block li{margin-bottom:4px}
+
+/* Tabs inside sections */
+.inner-tabs{display:flex;gap:8px;margin-bottom:20px;overflow-x:auto;padding-bottom:4px;-webkit-overflow-scrolling:touch}
+.inner-tab{padding:10px 20px;border-radius:24px;font-size:13px;font-weight:600;white-space:nowrap;background:rgba(255,255,255,0.05);color:var(--sub);transition:.3s;flex-shrink:0;border:1px solid transparent}
+.inner-tab.active{background:var(--accent);color:#0B1120;border-color:var(--accent);box-shadow: 0 4px 12px rgba(245,158,11,0.3)}
+
+/* Training */
+.habit-item{display:flex;align-items:flex-start;gap:12px;padding:12px 0;border-bottom:1px solid var(--border)}
+.habit-item:last-child{border:none}
+.habit-check{width:22px;height:22px;border-radius:6px;border:2px solid var(--border);flex-shrink:0;margin-top:2px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:.2s}
+.habit-check.done{background:var(--green);border-color:var(--green)}
+.habit-check.done::after{content:'✓';color:#fff;font-size:13px;font-weight:700}
+.habit-text h4{font-size:14px;font-weight:600;margin-bottom:2px}
+.habit-text p{font-size:12px;color:var(--sub)}
+
+/* Simulation */
+.sim-card{background:linear-gradient(135deg, rgba(59,130,246,0.05), rgba(30,64,175,0.05));border:1px solid rgba(59,130,246,0.1)}
+.sim-scenario{font-size:15px;line-height:1.7;margin-bottom:16px;font-style:italic;color:var(--text)}
+.sim-choices{display:flex;flex-direction:column;gap:8px}
+.sim-choice{padding:16px;border-radius:16px;border:1px solid var(--border);background:rgba(255,255,255,0.02);font-size:14px;text-align:left;transition:all .3s cubic-bezier(0.4, 0, 0.2, 1);line-height:1.5}
+.sim-choice:hover{border-color:var(--accent);background:rgba(245,158,11,0.05);transform:translateX(4px)}
+.sim-choice.correct{border-color:var(--green);background:rgba(16,185,129,0.1);color:#fff}
+.sim-choice.wrong{border-color:var(--red);background:rgba(239,68,68,0.1);color:#fff}
+.sim-feedback{margin-top:14px;padding:14px;border-radius:12px;font-size:13px;line-height:1.6;display:none}
+.sim-feedback.show{display:block;animation:fadeUp .3s}
+
+/* Quiz */
+.quiz-q{font-size:16px;font-weight:600;margin-bottom:16px;line-height:1.5}
+.quiz-opt{padding:16px;border-radius:16px;border:1px solid var(--border);margin-bottom:10px;font-size:14px;text-align:left;width:100%;transition:all .3s cubic-bezier(0.4, 0, 0.2, 1);background:rgba(255,255,255,0.02)}
+.quiz-opt:hover{border-color:var(--accent);background:rgba(245,158,11,0.05);transform:translateX(4px)}
+.quiz-opt.correct{border-color:var(--green);background:rgba(16,185,129,0.1);color:#fff}
+.quiz-opt.wrong{border-color:var(--red);background:rgba(239,68,68,0.1);color:#fff}
+.quiz-result{margin-top:16px;padding:16px;border-radius:12px;display:none}
+.quiz-result.show{display:block;animation:fadeUp .3s}
+
+/* Flashcard */
+.flashcard-container{perspective:1000px;margin-bottom:16px}
+.flashcard{width:100%;min-height:220px;position:relative;transform-style:preserve-3d;transition:transform .6s;cursor:pointer}
+.flashcard.flipped{transform:rotateY(180deg)}
+.flash-face{position:absolute;inset:0;backface-visibility:hidden;border-radius:var(--radius);padding:24px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;border:1px solid var(--border)}
+.flash-front{background:linear-gradient(135deg, #1E293B, #0F172A)}
+.flash-back{background:linear-gradient(135deg, rgba(16,185,129,0.15), rgba(16,185,129,0.05));transform:rotateY(180deg);border-color:rgba(16,185,129,0.3)}
+.flash-label{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:var(--sub);margin-bottom:12px}
+.flash-text{font-size:16px;font-weight:600;line-height:1.6}
+.flash-hint{font-size:12px;color:var(--sub);margin-top:16px}
+
+/* Ego traps */
+.trap-card{border-left:4px solid var(--red)}
+.trap-icon{font-size:28px;margin-bottom:10px}
+.trap-title{font-size:16px;font-weight:700;color:var(--red);margin-bottom:6px}
+
+/* BTN */
+.btn{padding:14px 24px;border-radius:14px;font-size:14px;font-weight:600;transition:all .3s cubic-bezier(0.4, 0, 0.2, 1)}
+.btn-primary{background:linear-gradient(135deg, var(--accent), var(--accent2));color:#fff;box-shadow: 0 4px 15px rgba(245,158,11,0.3)}
+.btn-primary:hover{transform:translateY(-2px);box-shadow: 0 6px 20px rgba(245,158,11,0.4)}
+.btn-outline{border:2px solid var(--accent);color:var(--accent);background:transparent}
+.btn-outline:hover{background:rgba(245,158,11,0.1)}
+.btn-sm{padding:8px 16px;font-size:13px;border-radius:10px}
+.btn-block{width:100%;text-align:center}
+.btn-next{margin-top:16px}
+
+/* Daily */
+.daily-card{background:linear-gradient(135deg, rgba(245,158,11,0.1) 0%, rgba(217,119,6,0.05) 100%);border:1px solid rgba(245,158,11,0.2)}
+.daily-card h3{color:var(--accent)}
+.daily-quote{font-size:16px;font-style:italic;color:#fff;line-height:1.8;padding:20px;background:rgba(0,0,0,0.2);border-radius:12px;margin-top:16px;border-left:4px solid var(--accent)}
+
+/* Responsive */
+@media(min-width:600px){.tab-content{max-width:520px;margin:0 auto}}
+
+/* Landing page */
+.landing-overlay{position:fixed;inset:0;z-index:9999;background:#1a1520;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.landing-overlay.gone{display:none}
+.landing-stars{position:absolute;inset:0}
+.landing-card{position:relative;z-index:2;background:rgba(255,255,255,.08);backdrop-filter:blur(20px);border:1px solid rgba(255,255,255,.15);border-radius:24px;padding:36px 28px;width:90%;max-width:400px;text-align:center;color:#fff}
+.landing-card h2{font-size:24px;font-weight:700;margin-bottom:6px;background:linear-gradient(135deg,#f0c27f,#fc5c7d);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.landing-card p{font-size:14px;color:rgba(255,255,255,.7);margin-bottom:24px;line-height:1.5}
+.landing-input{width:100%;padding:14px 16px;border-radius:12px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.06);color:#fff;font-size:15px;margin-bottom:12px;outline:none;transition:.2s}
+.landing-input::placeholder{color:rgba(255,255,255,.4)}
+.landing-input:focus{border-color:rgba(240,194,127,.5);background:rgba(255,255,255,.1)}
+.landing-btn{width:100%;padding:14px;border-radius:12px;background:linear-gradient(135deg,#f0c27f,#fc5c7d);color:#fff;font-size:16px;font-weight:700;border:none;cursor:pointer;margin-top:8px;transition:.2s}
+.landing-btn:hover{opacity:.9;transform:scale(1.01)}
+.landing-progress{width:100%;height:4px;background:rgba(255,255,255,.1);border-radius:2px;margin-top:16px;display:none;overflow:hidden}
+.landing-progress-fill{height:100%;width:0;background:linear-gradient(90deg,#f0c27f,#fc5c7d);border-radius:2px;transition:width 1.5s ease}
+</style>
+</head>
+<body>
+
+
+
+<!-- HEADER -->
+<header class="app-header">
+<div class="streak-badge" id="streakBadge">🔥 <span id="streakNum">0</span></div>
+<h1>Đắc Nhân Tâm</h1>
+<div class="score-badge">⭐ <span id="charScore">0</span></div>
+</header>
+
+<!-- TAB: HOME -->
+<div class="tab-content active" id="tabHome">
+<div class="section-title">Chào buổi sáng! 🌿</div>
+<div class="section-sub" id="todayDate"></div>
+
+<div class="stat-row">
+<div class="stat-box"><div class="stat-num" id="statPrinciples">0</div><div class="stat-label">Nguyên lý đã học</div></div>
+<div class="stat-box"><div class="stat-num" id="statExercises">0</div><div class="stat-label">Bài tập hoàn thành</div></div>
+<div class="stat-box"><div class="stat-num" id="statDays">0</div><div class="stat-label">Ngày rèn luyện</div></div>
+</div>
+
+<div class="card daily-card" id="dailyCard">
+<div style="font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:var(--accent);margin-bottom:8px">📖 Hành động hôm nay</div>
+<h3 id="dailyAction" style="font-size:16px;margin-bottom:4px"></h3>
+<p id="dailyDesc" style="font-size:13px;color:var(--accent2);opacity:.8"></p>
+<div class="daily-quote" id="dailyQuote"></div>
+</div>
+
+<div class="card" id="dailyChallengeCard">
+<div style="font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:var(--green);margin-bottom:8px">🎯 Thử thách nhỏ hôm nay</div>
+<p id="dailyChallenge" style="font-size:15px;font-weight:600"></p>
+<p id="dailyChallengeDesc" style="font-size:13px;color:var(--sub);margin-top:6px"></p>
+<button class="btn btn-primary btn-sm" style="margin-top:12px" onclick="completeChallenge()" id="challengeBtn">Hoàn thành ✓</button>
+</div>
+
+<div class="section-title" style="margin-top:8px">Tiến độ tổng quan</div>
+<div class="card card-sm">
+<div style="display:flex;justify-content:space-between;font-size:13px;font-weight:600"><span>Phần 1: Đối nhân xử thế</span><span id="prog1">0%</span></div>
+<div class="progress-bar"><div class="progress-fill" id="progBar1" style="width:0%"></div></div>
+</div>
+<div class="card card-sm">
+<div style="display:flex;justify-content:space-between;font-size:13px;font-weight:600"><span>Phần 2: Tạo thiện cảm</span><span id="prog2">0%</span></div>
+<div class="progress-bar"><div class="progress-fill" id="progBar2" style="width:0%"></div></div>
+</div>
+<div class="card card-sm">
+<div style="display:flex;justify-content:space-between;font-size:13px;font-weight:600"><span>Phần 3: Thuyết phục</span><span id="prog3">0%</span></div>
+<div class="progress-bar"><div class="progress-fill" id="progBar3" style="width:0%"></div></div>
+</div>
+<div class="card card-sm">
+<div style="display:flex;justify-content:space-between;font-size:13px;font-weight:600"><span>Phần 4: Lãnh đạo</span><span id="prog4">0%</span></div>
+<div class="progress-bar"><div class="progress-fill" id="progBar4" style="width:0%"></div></div>
+</div>
+</div>
+
+<!-- TAB: PRINCIPLES -->
+<div class="tab-content" id="tabPrinciples">
+<div class="section-title">Nguyên Lý Gốc 📚</div>
+<div class="section-sub">30 nguyên lý từ sách Đắc Nhân Tâm</div>
+<div class="inner-tabs" id="partTabs"></div>
+<div id="principlesList"></div>
+</div>
+
+<!-- TAB: TRAINING -->
+<div class="tab-content" id="tabTraining">
+<div class="section-title">Rèn Luyện 💪</div>
+<div class="inner-tabs" id="trainingTabs">
+<button class="inner-tab active" onclick="switchTraining('habits')">Thói quen</button>
+<button class="inner-tab" onclick="switchTraining('sim')">Mô phỏng</button>
+</div>
+<div id="trainingHabits"></div>
+<div id="trainingSim" style="display:none"></div>
+</div>
+
+<!-- TAB: QUIZ -->
+<div class="tab-content" id="tabQuiz">
+<div class="section-title">Kiểm Tra & Ghi Nhớ 🧠</div>
+<div class="inner-tabs" id="quizTabs">
+<button class="inner-tab active" onclick="switchQuiz('quiz')">Trắc nghiệm</button>
+<button class="inner-tab" onclick="switchQuiz('flash')">Flashcard</button>
+</div>
+<div id="quizArea"></div>
+<div id="flashArea" style="display:none"></div>
+</div>
+
+<!-- TAB: TRAPS -->
+<div class="tab-content" id="tabTraps">
+<div class="section-title">Bẫy Bản Ngã ⚠️</div>
+<div class="section-sub">Nhận diện sai lầm để trở nên chân thành hơn</div>
+<div id="trapsList"></div>
+</div>
+
+<!-- BOTTOM NAV -->
+<nav class="bottom-nav">
+<button class="nav-btn active" onclick="switchTab('Home')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/></svg>Hôm nay</button>
+<button class="nav-btn" onclick="switchTab('Principles')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 016.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15A2.5 2.5 0 016.5 2z"/></svg>Nguyên lý</button>
+<button class="nav-btn" onclick="switchTab('Training')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 20V10"/><path d="M12 20V4"/><path d="M6 20v-6"/></svg>Rèn luyện</button>
+<button class="nav-btn" onclick="switchTab('Quiz')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 015.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg>Kiểm tra</button>
+<button class="nav-btn" onclick="switchTab('Traps')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>Bẫy</button>
+</nav>
+
+<script>
+/* ============================
+   DATA — 30 NGUYÊN LÝ ĐẮC NHÂN TÂM
+   ============================ */
+const PARTS = [
+  {id:1,name:'Kỹ năng đối nhân xử thế cơ bản',short:'Đối nhân xử thế',color:'var(--accent)',tagClass:'tag-1'},
+  {id:2,name:'6 cách tạo thiện cảm',short:'Tạo thiện cảm',color:'var(--green)',tagClass:'tag-2'},
+  {id:3,name:'12 nguyên tắc thuyết phục',short:'Thuyết phục',color:'var(--blue)',tagClass:'tag-3'},
+  {id:4,name:'Trở thành người lãnh đạo khéo léo',short:'Lãnh đạo',color:'var(--purple)',tagClass:'tag-4'}
+];
+
+const PRINCIPLES = [
+  // PART 1
+  {id:1,part:1,name:'Không chỉ trích, không lên án, không phàn nàn',
+   summary:'Con người không bao giờ tự nhận mình sai. Chỉ trích chỉ khiến họ phòng thủ và oán giận bạn.',
+   depth:'Chỉ trích giống như bồ câu đưa thư trở về — nó luôn quay lại người gửi. Khi bạn lên án ai đó, bạn không thay đổi được họ mà chỉ khiến họ tự biện minh mạnh mẽ hơn. Sự kiên nhẫn và thấu hiểu mới là con đường.',
+   example:'Lincoln đã viết một bức thư giận dữ gửi tướng Meade sau trận Gettysburg, nhưng ông không bao giờ gửi nó. Ông hiểu rằng chỉ trích sẽ không thay đổi quá khứ.',
+   habit:'Mỗi khi muốn phê bình ai, hãy dừng lại 10 giây và tự hỏi: "Nếu mình ở vị trí họ, mình sẽ làm gì?"',
+   remove:'Nói "Sao anh/chị lại làm thế?", phàn nàn sau lưng người khác',
+   exercise:'Viết ra 1 lần bạn muốn chỉ trích hôm nay. Thay vào đó, hãy tìm 1 lý do có thể giải thích hành vi của họ.',
+   situation:'Đồng nghiệp nộp báo cáo muộn. Thay vì trách móc, hãy hỏi: "Có gì mình giúp được không?"'},
+
+  {id:2,part:1,name:'Khen ngợi chân thành và thật lòng',
+   summary:'Khát khao được công nhận là nhu cầu sâu thẳm nhất của con người. Hãy tìm điều tốt đẹp ở người khác và nói ra.',
+   depth:'William James nói: "Nguyên lý sâu xa nhất trong bản chất con người là khát khao được đánh giá cao." Khen ngợi chân thành khác hoàn toàn với nịnh bợ — nó xuất phát từ sự quan sát và trân trọng thật sự.',
+   example:'Charles Schwab nói ông trả lương cao không phải vì kiến thức, mà vì khả năng khơi dậy sự nhiệt tình ở người khác — bằng sự khen ngợi chân thành.',
+   habit:'Mỗi ngày, khen ngợi ít nhất 1 người một cách cụ thể và chân thành.',
+   remove:'Khen cho có lệ, khen chung chung ("Giỏi lắm"), nịnh bợ vì mục đích cá nhân',
+   exercise:'Quan sát 1 người xung quanh. Tìm 1 điều cụ thể họ làm tốt. Nói với họ: "[Tên], mình thấy [hành động cụ thể] của bạn rất [tính từ]. Cảm ơn bạn."',
+   situation:'Nhân viên phục vụ rất chu đáo. Hãy nói cụ thể: "Em phục vụ nhanh và luôn mỉm cười, khiến bữa ăn thêm vui."'},
+
+  {id:3,part:1,name:'Khơi gợi ở người khác ý muốn được làm điều đó',
+   summary:'Cách duy nhất để ảnh hưởng người khác là nói về điều HỌ muốn và chỉ cho họ cách đạt được.',
+   depth:'Đừng nói về cá bạn thích câu. Hãy nói về cá mà con cá thích ăn. Muốn ai làm gì, hãy đặt câu hỏi: "Điều này mang lại lợi ích gì cho HỌ?" Đây không phải thao túng — đây là tư duy đôi bên cùng có lợi.',
+   example:'Khi muốn con trai ngừng bỏ ăn, một người cha không ép buộc mà hỏi: "Con muốn được như anh hàng xóm khoẻ mạnh không? Anh ấy ăn rau mỗi ngày đấy."',
+   habit:'Trước khi yêu cầu ai làm gì, luôn tự hỏi: "Họ được lợi gì từ việc này?"',
+   remove:'Nói "Tôi muốn...", "Tôi cần...", ép buộc, ra lệnh',
+   exercise:'Nghĩ về 1 điều bạn muốn ai đó làm. Viết ra 3 lý do TỪ GÓC ĐỘ CỦA HỌ vì sao họ nên làm điều đó.',
+   situation:'Muốn đội nhóm làm thêm giờ. Thay vì "Mọi người phải ở lại", hãy nói: "Nếu hoàn thành sớm, cả team được nghỉ thứ 6 sớm."'},
+
+  // PART 2
+  {id:4,part:2,name:'Thật sự quan tâm đến người khác',
+   summary:'Bạn sẽ có nhiều bạn hơn trong 2 tháng bằng cách quan tâm đến họ, so với 2 năm cố gắng để họ quan tâm đến bạn.',
+   depth:'Con chó là sinh vật được yêu thương nhất — vì nó vui mừng THẬT SỰ khi thấy bạn. Sự quan tâm phải xuất phát từ lòng chân thành, không phải mục đích lợi dụng.',
+   example:'Theodore Roosevelt nhớ tên mọi người phục vụ tại Nhà Trắng và hỏi thăm gia đình họ.',
+   habit:'Mỗi tuần, chủ động hỏi thăm 1 người bạn lâu không liên lạc.',
+   remove:'Chỉ liên lạc khi cần nhờ vả, giả vờ quan tâm',
+   exercise:'Hôm nay, hỏi 1 đồng nghiệp: "Dạo này sao rồi?" và LẮNG NGHE thật sự.',
+   situation:'Gặp lại bạn cũ. Thay vì nói về mình, hãy hỏi: "Dự án mới của cậu thế nào rồi?"'},
+
+  {id:5,part:2,name:'Mỉm cười',
+   summary:'Nụ cười nói: "Tôi thích bạn. Bạn khiến tôi vui. Tôi rất mừng khi gặp bạn."',
+   depth:'Nụ cười tạo ra phản ứng dây chuyền. Nghiên cứu cho thấy khi bạn mỉm cười, não tiết ra endorphin và serotonin — cả cho bạn lẫn người đối diện. Nụ cười phải chân thành — nụ cười giả tạo ai cũng nhận ra.',
+   example:'Một nhân viên bán hàng tăng doanh số 30% chỉ bằng cách mỉm cười chân thành với mọi khách hàng.',
+   habit:'Mỉm cười khi bắt đầu mỗi cuộc trò chuyện, kể cả qua điện thoại.',
+   remove:'Mặt lạnh lùng khi giao tiếp, cười gượng gạo',
+   exercise:'Sáng mai khi ra khỏi nhà, mỉm cười với 3 người đầu tiên bạn gặp. Quan sát phản ứng.',
+   situation:'Vào thang máy với người lạ. Thay vì nhìn điện thoại, hãy mỉm cười và gật đầu chào.'},
+
+  {id:6,part:2,name:'Nhớ tên người khác',
+   summary:'Tên một người là âm thanh ngọt ngào nhất với họ trong mọi ngôn ngữ.',
+   depth:'Napoleon III tự hào rằng ông nhớ tên mọi người ông gặp. Gọi đúng tên ai đó là lời khen tinh tế nhất — nó nói: "Bạn quan trọng với tôi đến mức tôi ghi nhớ."',
+   example:'Carnegie kể về Jim Farley, người nhớ tên 50.000 người và giúp Roosevelt thắng cử.',
+   habit:'Khi gặp người mới, lặp lại tên họ 3 lần trong cuộc trò chuyện đầu tiên.',
+   remove:'Gọi "Anh ơi/Chị ơi" thay vì gọi tên, quên tên ngay sau khi giới thiệu',
+   exercise:'Hôm nay, ghi nhớ tên 1 người mới. Viết tên họ ra giấy cùng 1 đặc điểm để nhớ.',
+   situation:'Gặp lại khách hàng cũ. Thay vì "Chào anh", hãy "Chào anh Minh, lần trước anh nói về dự án mới..."'},
+
+  {id:7,part:2,name:'Lắng nghe — Khuyến khích người khác nói về họ',
+   summary:'Hãy là người biết lắng nghe. Khuyến khích người khác nói về bản thân họ.',
+   depth:'Một người nói chuyện giỏi nhất là người biết lắng nghe. Khi bạn thật sự lắng nghe, bạn trao cho người khác món quà quý giá nhất: sự chú ý trọn vẹn.',
+   example:'Một nha sĩ kể rằng bệnh nhân coi ông là "người trò chuyện tuyệt vời nhất" — dù ông gần như không nói gì, chỉ lắng nghe và đặt câu hỏi.',
+   habit:'Trong mỗi cuộc trò chuyện, đặt ít nhất 2 câu hỏi mở về người đối diện.',
+   remove:'Ngắt lời, nhìn điện thoại khi nghe, chờ đến lượt nói thay vì lắng nghe',
+   exercise:'Trong cuộc trò chuyện tiếp theo, thử KHÔNG nói về bản thân mình. Chỉ hỏi và lắng nghe.',
+   situation:'Bạn bè kể chuyện buồn. Thay vì khuyên ngay, hãy nói: "Mình hiểu. Kể thêm cho mình nghe đi."'},
+
+  {id:8,part:2,name:'Nói về sở thích của người khác',
+   summary:'Đường đến trái tim người khác là nói về điều họ trân trọng nhất.',
+   depth:'Roosevelt trước mỗi cuộc gặp đều đọc về sở thích của khách. Khi bạn nói về điều người khác yêu thích, bạn chiếm được cả thời gian lẫn thiện cảm của họ.',
+   example:'Một doanh nhân khi biết đối tác thích sưu tập tem, đã dành 1 giờ nói về tem. Hợp đồng ký ngay sau đó.',
+   habit:'Trước khi gặp ai, tìm hiểu 1 sở thích của họ.',
+   remove:'Chỉ nói về điều mình thích, chuyển chủ đề về mình',
+   exercise:'Hỏi 1 người xung quanh: "Dạo này anh/chị đang quan tâm đến gì?" và thật sự tìm hiểu.',
+   situation:'Gặp khách hàng mới. Thay vì vào thẳng công việc, hãy hỏi: "Cuối tuần anh thường làm gì?"'},
+
+  {id:9,part:2,name:'Khiến người khác cảm thấy quan trọng — một cách chân thành',
+   summary:'Quy tắc vàng: Hãy đối xử với người khác theo cách bạn muốn được đối xử.',
+   depth:'Mọi người đều muốn cảm thấy mình quan trọng. Khi bạn thành tâm khiến ai đó cảm thấy được trân trọng, bạn đang trao đi thứ mà tiền không mua được.',
+   example:'Một doanh nhân hỏi ý kiến nhân viên bảo vệ về cách trang trí sảnh. Người bảo vệ tự hào kể lại câu chuyện đó nhiều năm sau.',
+   habit:'Mỗi ngày, tìm 1 cơ hội để khiến ai đó cảm thấy được trân trọng.',
+   remove:'Coi thường người có vị trí thấp hơn, bỏ qua đóng góp của người khác',
+   exercise:'Hôm nay, cảm ơn 1 người thường bị bỏ qua (bảo vệ, lao công, thu ngân) bằng tên và lời cụ thể.',
+   situation:'Nhân viên mới rụt rè. Hãy nói: "Ý kiến của em rất hay. Mình muốn nghe thêm."'},
+
+  // PART 3
+  {id:10,part:3,name:'Cách duy nhất để thắng trong tranh luận là tránh nó',
+   summary:'Bạn không bao giờ thắng trong tranh luận. Nếu thua, bạn thua. Nếu thắng, bạn vẫn thua — vì mất đi người kia.',
+   depth:'Một người bị "đánh bại" bằng lý lẽ sẽ không thay đổi ý kiến — họ chỉ im lặng và nuôi sự oán giận. Chiến thắng thật sự là khi cả hai cùng tìm ra giải pháp.',
+   example:'Ben Franklin: "Nếu bạn tranh cãi và cãi lại, bạn có thể thắng; nhưng đó sẽ là chiến thắng trống rỗng vì bạn sẽ không bao giờ có được thiện ý của đối phương."',
+   habit:'Khi muốn tranh luận, hãy dừng 3 giây và tự hỏi: "Điều này có quan trọng hơn mối quan hệ không?"',
+   remove:'Tranh luận để thắng, "Nhưng mà...", phản bác ngay lập tức',
+   exercise:'Hôm nay, khi ai đó nói điều bạn không đồng ý, thay vì phản bác, hãy nói: "Đó là một góc nhìn thú vị. Nói thêm cho mình nghe."',
+   situation:'Khách hàng phàn nàn sai lệch. Thay vì sửa, hãy: "Em hiểu ý anh. Để em tìm cách giải quyết tốt nhất."'},
+
+  {id:11,part:3,name:'Tôn trọng ý kiến người khác, không bao giờ nói "Bạn sai rồi"',
+   summary:'Khi nói ai đó sai, bạn đánh thẳng vào lòng tự tôn của họ. Họ sẽ muốn đánh trả, không phải lắng nghe.',
+   depth:'Galileo: "Bạn không thể dạy ai điều gì. Bạn chỉ có thể giúp họ tìm ra nó trong bản thân." Thay vì nói "Bạn sai", hãy nói "Tôi có thể sai, nhưng..."',
+   example:'Khi một nhân viên trình bày kế hoạch có lỗi, quản lý nói: "Ý hay đấy. Nếu thêm phần này thì hoàn hảo." — nhân viên vui vẻ sửa ngay.',
+   habit:'Trước khi phản bác, luôn bắt đầu bằng: "Tôi hiểu góc nhìn của bạn..."',
+   remove:'Nói "Sai rồi!", "Không phải vậy đâu!", ra vẻ ta đây',
+   exercise:'Khi có ý kiến khác, hãy nói: "Mình thấy khác một chút, có thể mình sai, nhưng..."',
+   situation:'Đồng nghiệp có ý tưởng chưa tốt. Nói: "Ý hay! Nếu thêm A thì tốt hơn nữa không nhỉ?"'},
+
+  {id:12,part:3,name:'Nếu bạn sai, hãy thừa nhận nhanh chóng và dứt khoát',
+   summary:'Khi biết mình sai mà chủ động nhận lỗi, người khác sẽ khoan dung. Khi chối, họ sẽ nghiêm khắc.',
+   depth:'Tự phê bình bản thân trước khi người khác kịp làm — điều này tước đi vũ khí của đối phương và thường khiến họ trở nên rộng lượng.',
+   example:'Carnegie dắt chó không rọ mõm bị cảnh sát nhắc nhở. Lần sau, ông nói trước: "Tôi biết tôi sai. Không có lý do nào biện minh." Cảnh sát mỉm cười bỏ qua.',
+   habit:'Khi mắc lỗi, nói ngay: "Tôi sai rồi. Tôi xin lỗi." Không biện minh.',
+   remove:'Tìm cớ, đổ lỗi cho hoàn cảnh, nói "Nhưng mà..."',
+   exercise:'Nhớ lại 1 lỗi gần đây. Nói với người liên quan: "Mình nhận ra mình sai ở điểm [X]. Xin lỗi bạn."',
+   situation:'Gửi email sai thông tin cho sếp. Đừng chờ bị phát hiện, hãy: "Em xin lỗi, em gửi sai. Đây là bản đúng."'},
+
+  {id:13,part:3,name:'Bắt đầu cuộc trò chuyện một cách thân thiện',
+   summary:'Một giọt mật thu hút nhiều ruồi hơn một thùng mật đắng. Sự thân thiện mở mọi cánh cửa.',
+   depth:'Lincoln: "Đó là một câu nói cũ nhưng đúng: một giọt mật bắt được nhiều ruồi hơn một ga-lông mật đắng." Khi bạn bắt đầu bằng sự ấm áp, người khác tự nhiên hạ phòng thủ.',
+   example:'Một chủ nhà muốn tăng giá thuê. Thay vì thông báo lạnh lùng, ông khen người thuê giữ nhà sạch, hỏi thăm gia đình, rồi mới đề cập — người thuê đồng ý ngay.',
+   habit:'Luôn bắt đầu bằng lời hỏi thăm hoặc nhận xét tích cực trước khi vào vấn đề.',
+   remove:'Đi thẳng vào vấn đề, giọng lạnh lùng, mặt nghiêm',
+   exercise:'Trong cuộc họp tiếp theo, bắt đầu bằng: "Cảm ơn mọi người đã đến. Mình đánh giá cao thời gian của các bạn."',
+   situation:'Gọi điện khiếu nại dịch vụ. Thay vì giận dữ: "Chào em, em có thể giúp anh một vấn đề được không?"'},
+
+  {id:14,part:3,name:'Khiến người khác nói "Vâng, vâng" ngay từ đầu',
+   summary:'Bắt đầu bằng những điểm đồng thuận. Hướng cuộc trò chuyện đến "vâng" thay vì "không".',
+   depth:'Khi ai đó nói "không", toàn bộ cơ thể họ rút vào trạng thái phòng thủ. Khi nói "vâng", họ mở lòng. Socrates đã dùng phương pháp này — hỏi những câu mà đối phương phải đồng ý, dần dần dẫn đến kết luận.',
+   example:'Nhân viên ngân hàng muốn khách mở tài khoản mới. Thay vì giới thiệu sản phẩm, anh hỏi: "Anh muốn tiền mình sinh lời tốt hơn phải không?" — "Vâng." "Và muốn an toàn nữa?" — "Vâng."',
+   habit:'Trước khi đưa ra đề nghị, tìm 2-3 điểm mà đối phương chắc chắn đồng ý.',
+   remove:'Bắt đầu bằng điểm bất đồng, phản bác ngay',
+   exercise:'Trong cuộc trò chuyện tiếp theo, mở đầu bằng 2 câu hỏi mà câu trả lời chắc chắn là "vâng".',
+   situation:'Đề xuất thay đổi quy trình với sếp. Bắt đầu: "Anh cũng muốn team hiệu quả hơn phải không?" — "Đúng rồi."'},
+
+  {id:15,part:3,name:'Để người khác nói nhiều hơn',
+   summary:'Hãy để người khác nói. Họ biết về vấn đề của họ hơn bạn. Hãy hỏi và lắng nghe.',
+   depth:'Hầu hết mọi người cố thuyết phục bằng cách nói không ngừng. Nhưng sức mạnh thật sự nằm ở việc LẮNG NGHE. Khi bạn để người khác nói, họ tự thuyết phục chính mình.',
+   example:'Một doanh nhân gặp khách hàng khó tính, thay vì giải thích, ông chỉ lắng nghe 30 phút. Cuối cùng khách hàng tự đề xuất giải pháp — chính xác điều ông muốn.',
+   habit:'Trong mỗi cuộc trò chuyện, nói ít hơn 50% thời gian.',
+   remove:'Độc thoại, ngắt lời, kể chuyện mình liên tục',
+   exercise:'Đặt timer 5 phút. Trong 5 phút đó, chỉ hỏi và lắng nghe, không chia sẻ ý kiến.',
+   situation:'Nhân viên muốn nghỉ việc. Thay vì thuyết phục ngay, hãy: "Mình muốn hiểu. Kể cho mình nghe."'},
+
+  {id:16,part:3,name:'Để người khác cảm thấy ý tưởng là của họ',
+   summary:'Không ai thích bị ép buộc. Mọi người thích hành động theo ý tưởng CỦA MÌNH.',
+   depth:'Lão Tử: "Sông biển có thể làm vua của trăm suối khe vì nó ở dưới chúng." Khi bạn gợi ý khéo léo để người khác tự nghĩ ra, họ sẽ nhiệt tình thực hiện gấp 10 lần.',
+   example:'Một nhà thiết kế muốn khách đổi màu sắc. Thay vì nói "Nên đổi", ông hỏi: "Anh thấy nếu thử tông ấm hơn thì sao?" Khách: "Ý hay! Để tôi chọn..."',
+   habit:'Thay vì đưa ý kiến, hãy đặt câu hỏi dẫn dắt.',
+   remove:'Nói "Phải làm thế này", áp đặt ý kiến, ra lệnh',
+   exercise:'Trong công việc, thay vì nói giải pháp, hãy hỏi: "Theo bạn thì nên làm thế nào?" — rồi bổ sung nhẹ nhàng.',
+   situation:'Muốn team chọn phương án A. Hỏi: "Nếu mục tiêu là X, chúng ta nên ưu tiên gì?" — dẫn dắt để họ tự đi đến A.'},
+
+  {id:17,part:3,name:'Thành thật nhìn từ quan điểm người khác',
+   summary:'Hãy tự đặt mình vào vị trí người khác. Hiểu vì sao họ nghĩ và hành động như vậy.',
+   depth:'Nếu bạn hiểu tại sao người ta làm điều họ làm, bạn sẽ có sức mạnh ảnh hưởng đến họ. Sự thấu cảm không phải đồng ý — mà là hiểu.',
+   example:'Một quản lý giận vì nhân viên hay đi muộn. Khi biết nhân viên phải đưa mẹ già đi khám bệnh sáng sớm, ông cho phép linh hoạt giờ — năng suất tăng vọt.',
+   habit:'Khi bất đồng, tự hỏi: "Nếu mình là họ, với hoàn cảnh của họ, mình sẽ nghĩ gì?"',
+   remove:'Phán xét nhanh, áp đặt suy nghĩ của mình lên người khác',
+   exercise:'Nghĩ về 1 xung đột gần đây. Viết ra 3 lý do TỪ GÓC ĐỘ đối phương.',
+   situation:'Khách hàng tức giận vô lý. Tự hỏi: "Họ đang lo lắng điều gì?" rồi mới phản hồi.'},
+
+  {id:18,part:3,name:'Thông cảm với ý tưởng và mong muốn của người khác',
+   summary:'"Tôi không trách bạn chút nào. Nếu ở vị trí bạn, chắc chắn tôi cũng sẽ cảm thấy vậy."',
+   depth:'Câu thần chú kỳ diệu nhất: "Tôi hiểu cảm giác của bạn." Sự đồng cảm hạ ngay phòng thủ và mở ra đối thoại. Bạn không cần đồng ý — chỉ cần thừa nhận cảm xúc của họ.',
+   example:'Một nhà quản lý: Khi nhân viên phàn nàn, ông luôn bắt đầu: "Mình hiểu vì sao bạn cảm thấy như vậy." — và cuộc trò chuyện luôn đi đến giải pháp.',
+   habit:'Khi ai đó bày tỏ cảm xúc, phản hồi đầu tiên luôn là: "Mình hiểu."',
+   remove:'Nói "Đừng buồn", "Có gì đâu mà", phủ nhận cảm xúc người khác',
+   exercise:'Khi ai đó chia sẻ khó khăn, nói: "Mình hiểu điều đó không dễ. Cảm ơn bạn đã kể."',
+   situation:'Đồng nghiệp thất vọng vì không được thăng chức. Nói: "Mình hiểu cảm giác đó. Bạn xứng đáng hơn thế."'},
+
+  {id:19,part:3,name:'Khơi gợi động cơ cao đẹp',
+   summary:'Mọi người đều muốn tin rằng mình hành động vì lý do cao thượng. Hãy khơi gợi phần tốt đẹp nhất của họ.',
+   depth:'J.P. Morgan: "Mọi người đều có 2 lý do để làm một việc: lý do nghe hay, và lý do thật sự." Hãy luôn khơi gợi lý do cao đẹp — và con người sẽ cố sống theo nó.',
+   example:'Một chủ nhà muốn người thuê trả tiền đúng hạn. Thay vì đe dọa, ông nói: "Tôi biết anh là người giữ chữ tín." — người thuê không bao giờ trễ nữa.',
+   habit:'Khi yêu cầu ai làm gì, luôn kèm: "Tôi biết bạn là người [phẩm chất tốt]..."',
+   remove:'Dùng sợ hãi, đe dọa, xấu hổ để thúc đẩy',
+   exercise:'Khi cần ai giúp, thay vì nhờ vả, hãy: "Mình biết bạn là người rất [tính tốt], nên mình muốn nhờ bạn..."',
+   situation:'Nhân viên hay đi muộn. Nói: "Anh là người team tin tưởng nhất. Anh đến đúng giờ là cả team có động lực."'},
+
+  {id:20,part:3,name:'Trình bày ý tưởng một cách sống động',
+   summary:'Chỉ nói sự thật chưa đủ. Phải trình bày một cách sống động, hấp dẫn, kịch tính.',
+   depth:'Thời đại này, mọi thứ đều phải "dramatize". Không phải nói dối — mà là biến sự thật thành câu chuyện sống động. Con số khô khan không ai nhớ, nhưng câu chuyện thì có.',
+   example:'Để chứng minh thuốc diệt chuột hiệu quả, thay vì liệt kê thành phần, nhà sản xuất đặt 2 con chuột trước mắt khán giả — 1 con đã ăn thuốc.',
+   habit:'Khi trình bày ý tưởng, luôn kèm câu chuyện hoặc ví dụ cụ thể.',
+   remove:'Nói số liệu khô khan, slide toàn chữ, giải thích dài dòng',
+   exercise:'Chọn 1 ý tưởng bạn muốn trình bày. Biến nó thành câu chuyện 30 giây.',
+   situation:'Thuyết trình cho khách hàng. Thay vì "Sản phẩm tăng 40%", hãy kể: "Anh Tuấn, khách hàng giống anh, đã..."'},
+
+  {id:21,part:3,name:'Thách thức — Khơi gợi tinh thần thi đua',
+   summary:'Khi mọi phương pháp đều thất bại, hãy thách thức. Con người có bản năng muốn vượt qua thử thách.',
+   depth:'Charles Schwab có một quản đốc giỏi nhưng nhân viên không đạt chỉ tiêu. Schwab viết số "6" bằng phấn trên sàn — là sản lượng ca đêm. Ca ngày thấy vậy, quyết tâm vượt. Cuộc thi bắt đầu, năng suất tăng vọt.',
+   example:'Theodore Roosevelt gia nhập quân đội không vì nghĩa vụ — mà vì đó là thách thức, phiêu lưu, cơ hội chứng minh bản thân.',
+   habit:'Khi cần ai cố gắng hơn, đặt ra thử thách cụ thể thay vì ra lệnh.',
+   remove:'Ép buộc, đe dọa hậu quả, kiểm soát vi mô',
+   exercise:'Trong công việc, thay vì giao nhiệm vụ, hãy: "Thử thách này khó đấy — bạn có muốn thử không?"',
+   situation:'Team mất động lực. Thay vì thúc ép: "Tuần này ai hoàn thành trước sẽ được chọn dự án tiếp theo."'},
+
+  // PART 4
+  {id:22,part:4,name:'Bắt đầu bằng lời khen ngợi chân thành',
+   summary:'Trước khi góp ý, hãy khen thật lòng. Giống như nha sĩ tiêm thuốc tê trước khi khoan.',
+   depth:'Không ai muốn nghe điều xấu về mình. Nhưng nếu trước đó bạn đã khiến họ cảm thấy được trân trọng, họ sẽ mở lòng đón nhận góp ý.',
+   example:'Lincoln viết thư cho tướng Hooker: Khen ngợi sự dũng cảm trước, rồi mới nhẹ nhàng nêu điểm cần cải thiện.',
+   habit:'Trước mỗi lần góp ý, tìm ít nhất 1 điểm tốt để khen trước.',
+   remove:'Đi thẳng vào phê bình, mở đầu bằng "Nhưng...", sandwich feedback giả tạo',
+   exercise:'Khi cần góp ý ai, viết ra 1 điểm khen trước. Đảm bảo lời khen THẬT và cụ thể.',
+   situation:'Đánh giá nhân viên. Bắt đầu: "Anh Minh, mình đánh giá cao cách anh xử lý dự án X. Có một điểm mình muốn trao đổi thêm..."'},
+
+  {id:23,part:4,name:'Gọi chú ý đến lỗi lầm một cách gián tiếp',
+   summary:'Thay "NHƯNG" bằng "VÀ". "Bạn làm tốt, VÀ nếu cải thiện thêm điểm này thì tuyệt vời."',
+   depth:'Từ "nhưng" phá hủy mọi lời khen trước đó. Não người nghe "nhưng" và lập tức quên hết phần tốt. Thay bằng "và" — bạn giữ nguyên thiện cảm.',
+   example:'Cha khen con: "Con được điểm tốt, bố tự hào. VÀ nếu con chăm hơn môn toán nữa thì điểm sẽ đều hơn" — thay vì "NHƯNG toán con kém quá."',
+   habit:'Thay mọi "nhưng" trong góp ý bằng "và".',
+   remove:'Nói "Tốt nhưng...", phê bình trực diện, chỉ ra lỗi công khai',
+   exercise:'Viết lại 1 câu góp ý gần đây, thay "nhưng" bằng "và". Cảm nhận sự khác biệt.',
+   situation:'Review code đồng nghiệp. Thay "Code tốt nhưng thiếu test" → "Code rất clean, và nếu thêm test thì hoàn hảo."'},
+
+  {id:24,part:4,name:'Nói về lỗi của bản thân trước',
+   summary:'Trước khi chỉ ra lỗi người khác, hãy thừa nhận lỗi tương tự của chính mình.',
+   depth:'Khi bạn nói "Mình cũng từng mắc lỗi này", bạn chuyển từ vị trí phán xét sang vị trí đồng hành. Người nghe không cảm thấy bị tấn công mà cảm thấy được đồng cảm.',
+   example:'Một người mẹ muốn con ngừng hút thuốc, thay vì la mắng, bà kể: "Mẹ ngày xưa cũng từng nghĩ hút thuốc "ngầu" lắm. Rồi mẹ ho liên miên 3 tháng..."',
+   habit:'Trước khi góp ý, luôn chia sẻ 1 sai lầm tương tự của bản thân.',
+   remove:'Giảng đạo từ trên cao, tỏ ra hoàn hảo, "Mình không bao giờ như thế"',
+   exercise:'Khi cần góp ý, bắt đầu: "Mình cũng từng [sai lầm tương tự]. Mình hiểu vì sao bạn..."',
+   situation:'Junior viết code lỗi. Nói: "Hồi mới đi làm mình cũng mắc lỗi y hệt. Để mình chỉ cách fix..."'},
+
+  {id:25,part:4,name:'Đặt câu hỏi thay vì ra lệnh',
+   summary:'"Bạn nghĩ nếu làm thế này thì sao?" hiệu quả hơn nhiều "Hãy làm thế này."',
+   depth:'Khi bạn ra lệnh, người khác phải phục tùng nhưng trong lòng phản kháng. Khi bạn hỏi, họ tự tìm ra câu trả lời và cam kết thực hiện vì đó là quyết định CỦA HỌ.',
+   example:'Owen D. Young không bao giờ nói "Hãy làm thế này". Ông nói: "Bạn nghĩ cách này có ổn không?" hoặc "Theo bạn thì nên làm sao?"',
+   habit:'Thay mọi câu mệnh lệnh thành câu hỏi.',
+   remove:'Ra lệnh, chỉ thị, nói "Phải...", "Hãy..."',
+   exercise:'Trong ngày, thay 3 câu mệnh lệnh thành câu hỏi. VD: "Gửi báo cáo" → "Bạn gửi báo cáo trước 5h được không?"',
+   situation:'Giao việc cho team. Thay "Làm xong trước thứ 6" → "Theo bạn thì timeline nào hợp lý? Thứ 6 có khả thi không?"'},
+
+  {id:26,part:4,name:'Giữ thể diện cho người khác',
+   summary:'Ngay cả khi phải từ chối hay phê bình, hãy để người khác giữ được phẩm giá.',
+   depth:'Antoine de Saint-Exupéry: "Tôi không có quyền nói hay làm gì hạ thấp một con người trước mặt chính anh ta." Mất thể diện là vết thương lâu lành nhất.',
+   example:'General Electric cần sa thải một nhân viên. Thay vì đuổi thẳng, họ đổi chức danh thành "Cố vấn" — nhân viên nghỉ trong danh dự.',
+   habit:'Khi từ chối hoặc góp ý, luôn tự hỏi: "Cách này có giữ thể diện cho họ không?"',
+   remove:'Phê bình trước đông người, bêu rếu, hạ nhục',
+   exercise:'Nhớ lại 1 lần bạn hoặc ai đó mất thể diện. Viết ra cách có thể xử lý tốt hơn.',
+   situation:'Nhân viên sai trong cuộc họp. Đừng chỉ ra trước mọi người. Nói riêng sau: "Mình muốn trao đổi thêm về ý đó."'},
+
+  {id:27,part:4,name:'Khen ngợi mỗi sự tiến bộ, dù nhỏ nhất',
+   summary:'Khen ngợi sự tiến bộ, không chỉ kết quả. Điều này tạo động lực tiếp tục cố gắng.',
+   depth:'Huấn luyện thú dùng khen thưởng, không trừng phạt. Con người cũng vậy — khi bạn khen ngợi từng bước tiến nhỏ, họ có động lực đi tiếp. Chờ đến khi hoàn hảo mới khen → họ bỏ cuộc từ lâu.',
+   example:'Một giáo viên khen học sinh viết được 1 đoạn văn hay — dù cả bài còn nhiều lỗi. Học sinh đó sau này trở thành nhà văn.',
+   habit:'Mỗi ngày, khen ngợi 1 sự tiến bộ nhỏ của ai đó.',
+   remove:'Chỉ khen khi hoàn hảo, "Được rồi nhưng chưa đủ", so sánh với người khác',
+   exercise:'Nhìn vào 1 người đang cố gắng. Khen: "Mình thấy bạn tiến bộ rõ rệt ở [điểm cụ thể]."',
+   situation:'Nhân viên mới còn chậm. Nói: "Tuần này em xử lý nhanh hơn tuần trước. Giữ đà này nhé!"'},
+
+  {id:28,part:4,name:'Trao cho người khác danh tiếng tốt đẹp để họ sống theo',
+   summary:'Khi bạn tin ai đó có phẩm chất tốt, họ sẽ cố gắng sống sao cho xứng đáng.',
+   depth:'Shakespeare: "Hãy giả vờ có đức hạnh nếu bạn chưa có." Khi bạn trao cho ai một "danh tiếng" tốt đẹp, họ có xu hướng hành xử sao cho xứng đáng với nó.',
+   example:'Một cửa hàng gọi nhân viên mới — người hay đi muộn — là "người đáng tin cậy nhất của team". Từ đó, cô ấy không bao giờ muộn nữa.',
+   habit:'Khi nói về ai, gán cho họ phẩm chất tốt mà bạn muốn họ phát triển.',
+   remove:'Dán nhãn xấu: "Lúc nào cũng muộn", "Không bao giờ chịu thay đổi"',
+   exercise:'Chọn 1 người đang có hành vi chưa tốt. Nói: "Mình biết bạn là người [phẩm chất tốt]. Mình tin bạn sẽ..."',
+   situation:'Con hay nói dối. Thay vì la: "Con là đứa nói dối", hãy: "Con là đứa thành thật nhất nhà mình. Mẹ tin con luôn nói thật."'},
+
+  {id:29,part:4,name:'Khuyến khích — Khiến sai lầm trông dễ sửa',
+   summary:'Khi bạn nói sai lầm dễ sửa, người khác có động lực thử. Khi nói khó, họ bỏ cuộc.',
+   depth:'Nếu bạn nói với một đứa trẻ rằng nó ngu toán, nó sẽ ghét toán suốt đời. Nhưng nếu bạn nói: "Con chỉ cần luyện thêm 1 bước nữa thôi" — nó sẽ cố gắng.',
+   example:'Một giáo viên dạy khiêu vũ nói với học sinh vụng về: "Bạn có nhịp điệu tự nhiên rồi. Chỉ cần điều chỉnh bước chân một chút." — Học sinh tự tin hẳn.',
+   habit:'Khi ai mắc lỗi, nói: "Chỉ cần điều chỉnh [1 điểm nhỏ] là hoàn hảo."',
+   remove:'"Sai toàn bộ", "Phải làm lại từ đầu", phóng đại lỗi',
+   exercise:'Khi ai làm sai, thay vì liệt kê lỗi, hãy: "90% đã rất tốt. Chỉ cần thay đổi [1 điểm]."',
+   situation:'Nhân viên thuyết trình chưa tốt. Nói: "Nội dung rất chắc. Chỉ cần nói chậm hơn một chút là sẽ rất ấn tượng."'},
+
+  {id:30,part:4,name:'Khiến người khác vui vẻ làm điều bạn muốn',
+   summary:'Người lãnh đạo giỏi khiến người khác TỰ NGUYỆN và VUI VẺ làm điều cần làm.',
+   depth:'Napoleon phát huân chương cho binh sĩ, gọi họ là "Quân đoàn vĩ đại". Không ai bắt họ chiến đấu — họ MUỐN chiến đấu vì cảm thấy mình là một phần của điều vĩ đại.',
+   example:'Khi giao nhiệm vụ khó, một quản lý nói: "Mình chọn bạn vì chỉ bạn mới đủ kỹ năng để xử lý việc này." — Nhân viên hào hứng nhận ngay.',
+   habit:'Khi giao việc, luôn kèm lý do vì sao chọn CHÍNH HỌ.',
+   remove:'Giao việc không giải thích, ép buộc, đe dọa hậu quả',
+   exercise:'Giao 1 nhiệm vụ hôm nay kèm: "Mình tin bạn vì [lý do cụ thể]. Việc này phù hợp với thế mạnh của bạn."',
+   situation:'Cần ai làm overtime. Nói: "Dự án này quan trọng, và mình tin chỉ team mình mới hoàn thành nổi. Nếu xong sớm, cả team được nghỉ bù."'}
+];
+
+/* SIMULATIONS */
+const SIMULATIONS = [
+  {scenario:'Đồng nghiệp gửi bạn một báo cáo đầy lỗi. Bạn sẽ:',
+   choices:[
+     {text:'Chỉ ra tất cả lỗi và yêu cầu làm lại ngay.',correct:false,feedback:'Chỉ trích trực diện khiến đồng nghiệp phòng thủ và mất động lực. Vi phạm Nguyên lý 1 (Không chỉ trích).'},
+     {text:'Khen phần tốt trước, rồi hỏi: "Nếu điều chỉnh phần này thì tuyệt hơn không nhỉ?"',correct:true,feedback:'Đúng! Bạn áp dụng Nguyên lý 22 (Khen trước) và 23 (Gọi chú ý gián tiếp). Người kia cảm thấy được tôn trọng.'},
+     {text:'Tự sửa luôn, không nói gì.',correct:false,feedback:'Tuy không chỉ trích, nhưng bạn tước đi cơ hội học hỏi của đồng nghiệp và tạo gánh nặng cho mình.'}
+   ],principles:[22,23,1]},
+  {scenario:'Khách hàng giận dữ gọi điện phàn nàn sản phẩm. Bạn sẽ:',
+   choices:[
+     {text:'Giải thích ngay rằng sản phẩm không có lỗi.',correct:false,feedback:'Phản bác ngay khiến khách hàng càng tức. Vi phạm Nguyên lý 10 (Tránh tranh luận) và 18 (Thông cảm).'},
+     {text:'Lắng nghe hết, nói "Em hiểu cảm giác của anh/chị", rồi tìm giải pháp.',correct:true,feedback:'Tuyệt vời! Bạn áp dụng Nguyên lý 7 (Lắng nghe), 18 (Thông cảm), và 13 (Thân thiện).'},
+     {text:'Chuyển cho bộ phận khác xử lý.',correct:false,feedback:'Đẩy trách nhiệm khiến khách hàng cảm thấy không được coi trọng. Vi phạm Nguyên lý 9 (Khiến người khác cảm thấy quan trọng).'}
+   ],principles:[7,18,13]},
+  {scenario:'Bạn phát hiện mình gửi email sai thông tin cho đối tác quan trọng. Bạn sẽ:',
+   choices:[
+     {text:'Chờ xem đối tác có phát hiện không.',correct:false,feedback:'Trốn tránh chỉ khiến vấn đề lớn hơn. Vi phạm Nguyên lý 12 (Thừa nhận sai nhanh chóng).'},
+     {text:'Gửi email đính chính ngay, nói thẳng: "Tôi đã gửi sai. Đây là thông tin chính xác. Xin lỗi về sự bất tiện."',correct:true,feedback:'Hoàn hảo! Nguyên lý 12: Thừa nhận sai nhanh chóng và dứt khoát tạo sự tin tưởng.'},
+     {text:'Đổ lỗi cho hệ thống hoặc đồng nghiệp.',correct:false,feedback:'Đổ lỗi khiến bạn mất uy tín. Nguyên lý 12 nhấn mạnh: nhận lỗi NGAY, KHÔNG biện minh.'}
+   ],principles:[12]},
+  {scenario:'Nhân viên mới rất cố gắng nhưng kết quả chưa tốt. Bạn sẽ:',
+   choices:[
+     {text:'Nói: "Kết quả chưa đạt yêu cầu, cần cải thiện nhiều."',correct:false,feedback:'Tập trung vào thiếu sót khiến mất động lực. Vi phạm Nguyên lý 27 (Khen ngợi sự tiến bộ) và 29 (Khuyến khích).'},
+     {text:'Khen sự tiến bộ cụ thể, rồi gợi ý 1 điểm nhỏ cần cải thiện.',correct:true,feedback:'Chính xác! Nguyên lý 27 (Khen tiến bộ) + 29 (Khiến sai lầm trông dễ sửa). Điều này tạo động lực tiếp tục.'},
+     {text:'Không nói gì, để tự phát triển.',correct:false,feedback:'Thiếu phản hồi = thiếu định hướng. Bạn cần đồng hành, không phải bỏ mặc.'}
+   ],principles:[27,29]},
+  {scenario:'Bạn muốn team chuyển sang phương pháp làm việc mới. Bạn sẽ:',
+   choices:[
+     {text:'Gửi email thông báo: "Từ tuần sau, chúng ta sẽ làm theo cách mới."',correct:false,feedback:'Ra lệnh khiến team phản kháng. Vi phạm Nguyên lý 25 (Hỏi thay vì ra lệnh) và 16 (Để họ cảm thấy ý tưởng là của họ).'},
+     {text:'Đặt câu hỏi trong cuộc họp: "Mọi người thấy cách hiện tại có gì bất tiện? Nếu thử cách X thì sao?"',correct:true,feedback:'Xuất sắc! Nguyên lý 25 (Hỏi) + 16 (Ý tưởng của họ) + 14 (Bắt đầu bằng "vâng"). Team sẽ tự nguyện chuyển đổi.'},
+     {text:'Tự đổi trước, chờ mọi người thấy hiệu quả rồi theo.',correct:false,feedback:'Ý tốt nhưng thiếu sự tham gia. Team cảm thấy bị bỏ rơi trong quyết định.'}
+   ],principles:[25,16,14]},
+  {scenario:'Bạn bè chia sẻ một ý kiến mà bạn cho là hoàn toàn sai. Bạn sẽ:',
+   choices:[
+     {text:'Nói thẳng: "Sai rồi, thực tế là..."',correct:false,feedback:'Vi phạm Nguyên lý 11 (Không nói "Bạn sai"). Dù đúng, bạn sẽ mất thiện cảm và họ không thay đổi ý kiến.'},
+     {text:'Nói: "Đó là góc nhìn thú vị. Mình nghĩ hơi khác — có thể mình sai, nhưng..."',correct:true,feedback:'Đúng mẫu mực! Nguyên lý 11 (Tôn trọng ý kiến) + 10 (Tránh tranh luận). Bạn mở ra đối thoại thay vì đối đầu.'},
+     {text:'Im lặng không nói gì.',correct:false,feedback:'Tránh xung đột nhưng mất cơ hội chia sẻ. Có thể tìm cách trao đổi khéo léo hơn.'}
+   ],principles:[11,10]}
+];
+
+/* QUIZZES */
+const QUIZZES = [
+  {q:'Theo Dale Carnegie, điều gì KHÔNG NÊN làm khi muốn ảnh hưởng người khác?',
+   opts:['Khen ngợi chân thành','Chỉ trích và phàn nàn','Lắng nghe tích cực','Nhớ tên người khác'],correct:1,
+   reflection:'Bạn có hay chỉ trích người khác không? Hôm nay, thay 1 lời phê bình bằng 1 lời khen.',principle:1},
+  {q:'Từ nào nên thay thế "NHƯNG" khi góp ý?',
+   opts:['"Tuy nhiên"','"Thế nhưng"','"VÀ"','"Mặc dù"'],correct:2,
+   reflection:'Bạn có thói quen nói "tốt nhưng..." không? Thử thay bằng "tốt, VÀ..." trong ngày hôm nay.',principle:23},
+  {q:'Cách duy nhất để thắng trong tranh luận là gì?',
+   opts:['Đưa ra bằng chứng mạnh','Nói to hơn','Tránh nó','Nhờ người khác phân xử'],correct:2,
+   reflection:'Lần cuối bạn tranh luận, kết quả có tốt không? Liệu tránh tranh luận có tốt hơn?',principle:10},
+  {q:'Theo Carnegie, nhu cầu sâu thẳm nhất của con người là gì?',
+   opts:['Tiền bạc','Được công nhận và đánh giá cao','Quyền lực','An toàn'],correct:1,
+   reflection:'Hôm nay bạn đã khiến ai cảm thấy được đánh giá cao chưa?',principle:2},
+  {q:'Khi phát hiện mình sai, nên làm gì?',
+   opts:['Giải thích lý do','Thừa nhận nhanh chóng và dứt khoát','Chờ người khác phát hiện','Đổ lỗi hoàn cảnh'],correct:1,
+   reflection:'Lần gần nhất bạn nhận lỗi, bạn có thêm biện minh không? Thử nhận lỗi "sạch" lần tới.',principle:12},
+  {q:'Trước khi góp ý cho nhân viên, người lãnh đạo giỏi nên:',
+   opts:['Nói thẳng vào vấn đề','Khen ngợi chân thành trước','Gửi email để tránh đối mặt','So sánh với người khác'],correct:1,
+   reflection:'Bạn có thường khen trước khi góp ý không? Thử áp dụng ngay hôm nay.',principle:22},
+  {q:'Câu nào thể hiện đúng tinh thần "Khơi gợi ý muốn ở người khác"?',
+   opts:['"Tôi cần bạn làm việc này"','"Nếu hoàn thành sớm, cả team được nghỉ thứ 6"','"Đây là lệnh từ sếp"','"Ai không làm sẽ bị phạt"'],correct:1,
+   reflection:'Lần tới khi muốn ai làm gì, hãy nghĩ: "Họ được lợi gì?"',principle:3},
+  {q:'Khi ai đó chia sẻ khó khăn, phản hồi nào TỐT NHẤT?',
+   opts:['"Đừng buồn, có gì đâu"','"Mình từng khổ hơn nhiều"','"Mình hiểu cảm giác đó"','"Thôi nghĩ tích cực đi"'],correct:2,
+   reflection:'Bạn có hay phủ nhận cảm xúc người khác không? Thử đồng cảm trước khi khuyên.',principle:18}
+];
+
+/* FLASHCARDS */
+const FLASHCARDS = [
+  {front:'Đồng nghiệp hay đi muộn và bạn muốn họ thay đổi.',back:'Nguyên lý 28: Trao danh tiếng tốt đẹp.\n"Mình biết bạn là người đáng tin cậy nhất team. Khi bạn đến đúng giờ, cả team có động lực."'},
+  {front:'Bạn muốn con ăn nhiều rau hơn.',back:'Nguyên lý 3: Khơi gợi ý muốn.\nThay vì ép: "Ăn rau đi!", hãy: "Con muốn khoẻ mạnh như siêu nhân không? Siêu nhân ăn rau mỗi ngày đấy."'},
+  {front:'Khách hàng phàn nàn gay gắt.',back:'Nguyên lý 7 + 18: Lắng nghe + Thông cảm.\nLắng nghe hết → "Em hiểu cảm giác của anh/chị" → Tìm giải pháp.'},
+  {front:'Bạn cần team làm thêm giờ.',back:'Nguyên lý 30: Khiến người khác vui vẻ.\n"Mình chọn team mình vì chỉ team mình mới làm được. Xong sớm = nghỉ bù thứ 6."'},
+  {front:'Nhân viên trình bày ý tưởng có nhiều lỗi.',back:'Nguyên lý 22 + 23: Khen trước + Gián tiếp.\n"Ý tưởng hay lắm! VÀ nếu thêm [điểm này] thì hoàn hảo."'},
+  {front:'Bạn muốn ai thay đổi cách làm việc.',back:'Nguyên lý 16 + 25: Ý tưởng của họ + Hỏi thay vì ra lệnh.\n"Theo bạn thì cách nào hiệu quả hơn?" → Dẫn dắt bằng câu hỏi.'},
+  {front:'Con bạn nói dối.',back:'Nguyên lý 28: Trao danh tiếng.\nThay vì la: "Con nói dối!", hãy: "Con là đứa thành thật nhất nhà mình. Mẹ tin con luôn nói thật."'},
+  {front:'Gặp người mới lần đầu.',back:'Nguyên lý 5 + 6 + 4: Mỉm cười + Nhớ tên + Quan tâm.\nMỉm cười → Lặp tên 3 lần → Hỏi về HỌ, không nói về mình.'}
+];
+
+/* EGO TRAPS */
+const TRAPS = [
+  {icon:'🎭',title:'Giả tạo — Khen để lợi dụng',
+   desc:'Khen người khác không phải vì thật lòng mà vì muốn được gì đó. Đây là NỊNH BỢ, không phải đánh giá cao.',
+   why:'Con người có "radar" phát hiện sự giả tạo. Khi bị phát hiện, bạn mất toàn bộ uy tín.',
+   consequence:'Người khác mất lòng tin, tránh xa bạn. Mọi lời khen sau này đều bị nghi ngờ.',
+   fix:'Chỉ khen khi bạn THẬT SỰ thấy điều tốt. Nếu chưa thấy, hãy quan sát kỹ hơn — điều tốt luôn có, bạn chỉ chưa nhìn thấy.'},
+  {icon:'🕹️',title:'Thao túng — Dùng kỹ thuật để kiểm soát',
+   desc:'Áp dụng nguyên lý Carnegie như "công cụ" thao túng: đặt câu hỏi dẫn dắt để ép, khen để điều khiển, lắng nghe để tìm điểm yếu.',
+   why:'Đắc Nhân Tâm dạy SỰ CHÂN THÀNH, không phải kỹ thuật lạnh lùng. Mọi nguyên lý chỉ có hiệu quả bền vững khi xuất phát từ lòng thật.',
+   consequence:'Có thể thắng ngắn hạn, nhưng khi bị phát hiện — mất tất cả. Người khác cảm thấy bị phản bội.',
+   fix:'Trước khi áp dụng bất kỳ nguyên lý nào, tự hỏi: "Mình có THẬT SỰ quan tâm đến người này không?" Nếu chưa → hãy cố THẬT SỰ quan tâm trước.'},
+  {icon:'🪞',title:'Nghe để chờ nói — Không thật sự lắng nghe',
+   desc:'Bạn "lắng nghe" nhưng thực ra đang chờ đến lượt nói. Đầu bạn đang soạn câu trả lời thay vì tiếp nhận.',
+   why:'Lắng nghe thật sự = tạm quên bản thân để HIỂU người khác. Lắng nghe giả = biểu diễn sự quan tâm.',
+   consequence:'Người nói CẢM NHẬN được bạn không thật sự nghe. Họ dần đóng lại.',
+   fix:'Khi nghe, đặt 1 câu hỏi tiếp nối dựa trên điều họ VỪA nói. Đây là bằng chứng bạn thật sự lắng nghe.'},
+  {icon:'📊',title:'So sánh và cạnh tranh khi khen',
+   desc:'Khen người này bằng cách hạ người khác: "Em giỏi hơn A nhiều" hoặc khen nhưng thêm: "Nhưng vẫn chưa bằng..."',
+   why:'Lời khen có so sánh = có điều kiện. Người nghe cảm thấy giá trị của mình phụ thuộc vào người khác.',
+   consequence:'Tạo môi trường cạnh tranh độc hại. Người được khen không vui thật sự.',
+   fix:'Khen TUYỆT ĐỐI, không tương đối. "Em làm tốt" — dấu chấm. Không "hơn ai", không "nhưng".'},
+  {icon:'🎪',title:'Biến mọi cuộc trò chuyện về mình',
+   desc:'Người khác kể chuyện, bạn lập tức: "À mình cũng vậy..." rồi kể câu chuyện của mình dài hơn.',
+   why:'Đây là bản năng — ai cũng muốn được nghe. Nhưng nó vi phạm Nguyên lý 7 (Lắng nghe) và 15 (Để người khác nói).',
+   consequence:'Người đối diện cảm thấy câu chuyện của họ không quan trọng. Họ dần ít chia sẻ với bạn.',
+   fix:'Quy tắc 3 câu hỏi: Khi ai kể chuyện, hỏi ít nhất 3 câu về CÂU CHUYỆN CỦA HỌ trước khi chia sẻ của mình.'},
+  {icon:'⚡',title:'Sốt ruột muốn thay đổi người khác',
+   desc:'Sau khi học Đắc Nhân Tâm, bạn muốn áp dụng ngay và "sửa" mọi người xung quanh.',
+   why:'Mong muốn thay đổi người khác = kiểm soát. Carnegie nhấn mạnh: thay đổi BẢN THÂN trước.',
+   consequence:'Người khác cảm thấy bạn coi thường họ. Mối quan hệ xấu đi.',
+   fix:'Tập trung 100% vào thay đổi BẢN THÂN. Khi bạn thay đổi, người xung quanh tự nhiên bị ảnh hưởng tích cực.'}
+];
+
+/* DAILY DATA */
+const DAILY_ACTIONS = [
+  {action:'Khen ngợi 1 người cụ thể và chân thành',desc:'Tìm điều TỐT ở ai đó và NÓI RA.',quote:'"Khát khao được đánh giá cao là nhu cầu sâu thẳm nhất của con người." — William James'},
+  {action:'Lắng nghe mà không ngắt lời',desc:'Hôm nay, trong 1 cuộc trò chuyện, chỉ hỏi và lắng nghe.',quote:'"Hãy là người biết lắng nghe. Khuyến khích người khác nói về bản thân họ." — Dale Carnegie'},
+  {action:'Thay 1 lời chỉ trích bằng sự thấu hiểu',desc:'Khi muốn phê bình, hãy tự hỏi: "Nếu mình ở vị trí họ?"',quote:'"Bất kỳ kẻ ngu nào cũng có thể chỉ trích, lên án — và hầu hết kẻ ngu đều làm vậy." — Dale Carnegie'},
+  {action:'Mỉm cười với 5 người hôm nay',desc:'Nụ cười chân thành — không gượng gạo.',quote:'"Nụ cười nói: Tôi thích bạn. Bạn khiến tôi vui." — Dale Carnegie'},
+  {action:'Gọi tên 1 người bạn thường quên',desc:'Nhớ tên ai đó và gọi họ — sẽ khiến họ vui.',quote:'"Tên một người là âm thanh ngọt ngào nhất với họ." — Dale Carnegie'},
+  {action:'Thừa nhận 1 lỗi sai hôm nay',desc:'Nếu bạn sai, hãy nói: "Tôi sai rồi" — không biện minh.',quote:'"Nếu bạn sai, hãy thừa nhận nhanh chóng và dứt khoát." — Dale Carnegie'},
+  {action:'Hỏi thăm ai đó bạn lâu không liên lạc',desc:'Gửi 1 tin nhắn chân thành: "Dạo này bạn sao rồi?"',quote:'"Bạn có thể có nhiều bạn hơn trong 2 tháng bằng cách quan tâm đến họ." — Dale Carnegie'}
+];
+
+const DAILY_CHALLENGES = [
+  {challenge:'Thử thách 0 phàn nàn',desc:'Cả ngày hôm nay, không phàn nàn bất kỳ điều gì. Nếu muốn phàn nàn → tìm giải pháp.'},
+  {challenge:'Khen ngợi 3 người khác nhau',desc:'Tìm 3 điều cụ thể ở 3 người khác nhau để khen thật lòng.'},
+  {challenge:'Lắng nghe "100%"',desc:'Trong 1 cuộc trò chuyện, không nhìn điện thoại, không ngắt lời, chỉ lắng nghe.'},
+  {challenge:'Hỏi "Bạn nghĩ sao?"',desc:'3 lần hôm nay, thay vì nói ý kiến, hãy hỏi: "Bạn nghĩ sao về điều này?"'},
+  {challenge:'Thay "Nhưng" bằng "Và"',desc:'Mỗi khi muốn nói "nhưng", thay bằng "và". Quan sát phản ứng.'},
+  {challenge:'Nhận lỗi 1 lần',desc:'Tìm 1 điều bạn sai — dù nhỏ — và chủ động nhận lỗi.'},
+  {challenge:'Khiến ai đó cảm thấy quan trọng',desc:'Cảm ơn 1 người thường bị bỏ qua: bảo vệ, lao công, thu ngân — bằng tên.'}
+];
+
+/* ============================
+   STATE MANAGEMENT
+   ============================ */
+let state;
+const DEFAULT_STATE = {
+  registered:false,charScore:0,streak:0,lastDate:null,
+  completedPrinciples:{},completedHabits:{},completedChallenges:{},
+  quizResults:{},simResults:{},flashIndex:0,
+  totalExercises:0,totalDays:0
+};
+
+function loadState(){
+  try{state=JSON.parse(localStorage.getItem('dnt_state'))||{...DEFAULT_STATE}}
+  catch(e){state={...DEFAULT_STATE}}
+}
+function saveState(){localStorage.setItem('dnt_state',JSON.stringify(state))}
+
+/* ============================
+   NAVIGATION
+   ============================ */
+function switchTab(name){
+  document.querySelectorAll('.tab-content').forEach(t=>t.classList.remove('active'));
+  document.querySelectorAll('.nav-btn').forEach(b=>b.classList.remove('active'));
+  document.getElementById('tab'+name).classList.add('active');
+  document.querySelectorAll('.nav-btn')[['Home','Principles','Training','Quiz','Traps'].indexOf(name)].classList.add('active');
+  window.scrollTo(0,0);
+}
+
+/* ============================
+   LANDING PAGE
+   ============================ */
+function initStarCanvas(){
+  const c=document.getElementById('starCanvas'),ctx=c.getContext('2d');
+  c.width=window.innerWidth;c.height=window.innerHeight;
+  const stars=Array.from({length:120},()=>({x:Math.random()*c.width,y:Math.random()*c.height,r:Math.random()*1.5+.5,a:Math.random(),s:Math.random()*.005+.002}));
+  function draw(){ctx.clearRect(0,0,c.width,c.height);stars.forEach(s=>{s.a+=s.s;if(s.a>1)s.s=-Math.abs(s.s);if(s.a<0)s.s=Math.abs(s.s);ctx.beginPath();ctx.arc(s.x,s.y,s.r,0,Math.PI*2);ctx.fillStyle=`rgba(255,255,255,${s.a})`;ctx.fill()});requestAnimationFrame(draw)}
+  draw();
+}
+
+function handleRegister(){
+  const n=document.getElementById('regName').value.trim();
+  const e=document.getElementById('regEmail').value.trim();
+  const p=document.getElementById('regPhone').value.trim();
+  if(!n||!e||!p){alert('Vui lòng điền đầy đủ thông tin.');return}
+
+  const btn=document.getElementById('regBtn');btn.disabled=true;btn.textContent='Đang xử lý...';
+  const prog=document.getElementById('regProgress');prog.style.display='block';
+
+  // POST to Google Apps Script
+  fetch('https://script.google.com/macros/s/AKfycbwKIeuuyLCoyUFGxPfYNmg-rR8r1SLOh04lJJXYaXuXvGpmaFHZ_oZ9-L3_u2Bg5J-V/exec',{
+    method:'POST',mode:'no-cors',headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({fullName:n,email:e,phone:p,source:'DacNhanTam'})
+  }).then(()=>{
+    document.getElementById('regProgressFill').style.width='100%';
+    setTimeout(()=>{
+      state.registered=true;saveState();
+      document.getElementById('landingOverlay').classList.add('gone');
+    },1600);
+  }).catch(()=>{
+    document.getElementById('regProgressFill').style.width='100%';
+    setTimeout(()=>{
+      state.registered=true;saveState();
+      document.getElementById('landingOverlay').classList.add('gone');
+    },1600);
+  });
+}
+
+/* ============================
+   HOME TAB
+   ============================ */
+function renderHome(){
+  const today=new Date();
+  const dayNames=['Chủ nhật','Thứ 2','Thứ 3','Thứ 4','Thứ 5','Thứ 6','Thứ 7'];
+  document.getElementById('todayDate').textContent=dayNames[today.getDay()]+', '+today.getDate()+'/'+(today.getMonth()+1)+'/'+today.getFullYear();
+
+  // Streak
+  const todayStr=today.toDateString();
+  if(state.lastDate){
+    const last=new Date(state.lastDate);
+    const diff=Math.floor((today-last)/(1000*60*60*24));
+    if(diff>1)state.streak=0;
+  }
+  document.getElementById('streakNum').textContent=state.streak;
+  document.getElementById('charScore').textContent=state.charScore;
+
+  // Stats
+  const pCount=Object.keys(state.completedPrinciples).length;
+  document.getElementById('statPrinciples').textContent=pCount;
+  document.getElementById('statExercises').textContent=state.totalExercises;
+  document.getElementById('statDays').textContent=state.totalDays;
+
+  // Daily action
+  const dayIndex=today.getDate()%DAILY_ACTIONS.length;
+  const da=DAILY_ACTIONS[dayIndex];
+  document.getElementById('dailyAction').textContent=da.action;
+  document.getElementById('dailyDesc').textContent=da.desc;
+  document.getElementById('dailyQuote').textContent=da.quote;
+
+  // Daily challenge
+  const ci=today.getDate()%DAILY_CHALLENGES.length;
+  const dc=DAILY_CHALLENGES[ci];
+  document.getElementById('dailyChallenge').textContent=dc.challenge;
+  document.getElementById('dailyChallengeDesc').textContent=dc.desc;
+
+  const cKey='challenge_'+todayStr;
+  if(state.completedChallenges[cKey]){
+    document.getElementById('challengeBtn').textContent='Đã hoàn thành ✓';
+    document.getElementById('challengeBtn').style.background='var(--green)';
+    document.getElementById('challengeBtn').disabled=true;
+  }
+
+  // Progress bars
+  [1,2,3,4].forEach(p=>{
+    const total=PRINCIPLES.filter(pr=>pr.part===p).length;
+    const done=PRINCIPLES.filter(pr=>pr.part===p&&state.completedPrinciples[pr.id]).length;
+    const pct=total?Math.round(done/total*100):0;
+    document.getElementById('prog'+p).textContent=pct+'%';
+    document.getElementById('progBar'+p).style.width=pct+'%';
+  });
+}
+
+function completeChallenge(){
+  const todayStr=new Date().toDateString();
+  const cKey='challenge_'+todayStr;
+  state.completedChallenges[cKey]=true;
+  state.charScore+=10;state.totalExercises++;
+  if(state.lastDate!==todayStr){state.streak++;state.totalDays++;state.lastDate=todayStr}
+  saveState();renderHome();
+}
+
+/* ============================
+   PRINCIPLES TAB
+   ============================ */
+let currentPart=1;
+function renderPrinciples(){
+  const tabsEl=document.getElementById('partTabs');
+  tabsEl.innerHTML=PARTS.map(p=>`<button class="inner-tab ${p.id===currentPart?'active':''}" onclick="filterPart(${p.id})">${p.short}</button>`).join('');
+  renderPrinciplesList();
+}
+
+function filterPart(id){
+  currentPart=id;
+  document.querySelectorAll('#partTabs .inner-tab').forEach((b,i)=>b.classList.toggle('active',PARTS[i].id===id));
+  renderPrinciplesList();
+}
+
+function renderPrinciplesList(){
+  const list=document.getElementById('principlesList');
+  const filtered=PRINCIPLES.filter(p=>p.part===currentPart);
+  const part=PARTS.find(p=>p.id===currentPart);
+  list.innerHTML=filtered.map(p=>`
+    <div class="card principle-card" onclick="togglePrinciple(${p.id})" id="pcard${p.id}">
+      <div class="p-num" style="background:${part.color}">${p.id}</div>
+      <span class="tag ${part.tagClass}">Phần ${p.part}</span>
+      <h3>${p.name}</h3>
+      <p>${p.summary}</p>
+      <div class="principle-detail" id="pdetail${p.id}">
+        <div class="detail-block"><h4>💡 Ý nghĩa sâu</h4><p>${p.depth}</p></div>
+        <div class="detail-block"><h4>📖 Ví dụ thực tế</h4><p>${p.example}</p></div>
+        <div class="detail-block"><h4>✅ Thói quen cần xây dựng</h4><p>${p.habit}</p></div>
+        <div class="detail-block"><h4>❌ Hành vi cần loại bỏ</h4><p>${p.remove}</p></div>
+        <div class="detail-block"><h4>🏋️ Bài tập 5 phút</h4><p>${p.exercise}</p></div>
+        <div class="detail-block"><h4>🎯 Tình huống áp dụng</h4><p>${p.situation}</p></div>
+        <button class="btn btn-primary btn-sm" onclick="event.stopPropagation();markPrincipleRead(${p.id})" id="pbtn${p.id}" ${state.completedPrinciples[p.id]?'disabled style="background:var(--green)"':''}>${state.completedPrinciples[p.id]?'Đã học ✓':'Đánh dấu đã học'}</button>
+      </div>
+    </div>
+  `).join('');
+}
+
+function togglePrinciple(id){
+  const el=document.getElementById('pdetail'+id);
+  el.classList.toggle('show');
+}
+
+function markPrincipleRead(id){
+  state.completedPrinciples[id]=true;
+  state.charScore+=5;
+  const todayStr=new Date().toDateString();
+  if(state.lastDate!==todayStr){state.streak++;state.totalDays++;state.lastDate=todayStr}
+  saveState();
+  const btn=document.getElementById('pbtn'+id);
+  btn.textContent='Đã học ✓';btn.disabled=true;btn.style.background='var(--green)';
+  renderHome();
+}
+
+/* ============================
+   TRAINING TAB
+   ============================ */
+let trainingMode='habits';
+function switchTraining(mode){
+  trainingMode=mode;
+  document.querySelectorAll('#trainingTabs .inner-tab').forEach((b,i)=>b.classList.toggle('active',['habits','sim'][i]===mode));
+  document.getElementById('trainingHabits').style.display=mode==='habits'?'block':'none';
+  document.getElementById('trainingSim').style.display=mode==='sim'?'block':'none';
+  if(mode==='habits')renderHabits();else renderSimulations();
+}
+
+function renderHabits(){
+  const el=document.getElementById('trainingHabits');
+  const todayStr=new Date().toDateString();
+  // Show habits from random 5 principles
+  const shuffled=[...PRINCIPLES].sort(()=>Math.random()-.5).slice(0,5);
+  el.innerHTML=`<div class="card"><h3 style="font-size:16px;margin-bottom:4px">Thói quen hôm nay</h3><p style="font-size:12px;color:var(--sub);margin-bottom:12px">Hoàn thành ít nhất 3/5 để nhận điểm</p>`+
+    shuffled.map(p=>{
+      const key='habit_'+todayStr+'_'+p.id;
+      const done=state.completedHabits[key];
+      return `<div class="habit-item">
+        <div class="habit-check ${done?'done':''}" onclick="event.stopPropagation();toggleHabit('${key}',${p.id})" id="hc_${key.replace(/\s/g,'')}"></div>
+        <div class="habit-text"><h4>${p.name}</h4><p>${p.habit}</p></div>
+      </div>`;
+    }).join('')+`</div>`;
+}
+
+function toggleHabit(key,pid){
+  if(state.completedHabits[key])return;
+  state.completedHabits[key]=true;
+  state.charScore+=3;state.totalExercises++;
+  const todayStr=new Date().toDateString();
+  if(state.lastDate!==todayStr){state.streak++;state.totalDays++;state.lastDate=todayStr}
+  saveState();
+  const el=document.getElementById('hc_'+key.replace(/\s/g,''));
+  if(el)el.classList.add('done');
+  renderHome();
+}
+
+let simIndex=0;
+function renderSimulations(){
+  const el=document.getElementById('trainingSim');
+  const sim=SIMULATIONS[simIndex%SIMULATIONS.length];
+  const pNames=sim.principles.map(pid=>{const p=PRINCIPLES.find(x=>x.id===pid);return p?`#${p.id} ${p.name}`:''}).join(', ');
+  el.innerHTML=`
+    <div class="card sim-card">
+      <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:var(--accent);margin-bottom:12px">🎭 Tình huống ${simIndex%SIMULATIONS.length+1}/${SIMULATIONS.length}</div>
+      <div class="sim-scenario">"${sim.scenario}"</div>
+      <div class="sim-choices" id="simChoices">
+        ${sim.choices.map((c,i)=>`<button class="sim-choice" onclick="handleSimChoice(${i})" id="simC${i}">${String.fromCharCode(65+i)}. ${c.text}</button>`).join('')}
+      </div>
+      <div class="sim-feedback" id="simFeedback"></div>
+      <div style="font-size:11px;color:var(--sub);margin-top:12px">Nguyên lý liên quan: ${pNames}</div>
+    </div>
+    <button class="btn btn-outline btn-block btn-next" onclick="nextSim()">Tình huống tiếp theo →</button>`;
+}
+
+function handleSimChoice(i){
+  const sim=SIMULATIONS[simIndex%SIMULATIONS.length];
+  const choice=sim.choices[i];
+  document.querySelectorAll('.sim-choice').forEach((b,j)=>{
+    b.disabled=true;
+    if(j===i)b.classList.add(choice.correct?'correct':'wrong');
+    if(sim.choices[j].correct)b.classList.add('correct');
+  });
+  const fb=document.getElementById('simFeedback');
+  fb.innerHTML=`<div style="color:${choice.correct?'var(--green)':'var(--red)'}"><strong>${choice.correct?'✅ Chính xác!':'❌ Chưa đúng'}</strong></div><p style="margin-top:8px">${choice.feedback}</p>`;
+  fb.style.background=choice.correct?'#1a3324':'#3b1a1a';
+  fb.classList.add('show');
+  if(choice.correct){state.charScore+=5;state.totalExercises++}
+  const todayStr=new Date().toDateString();
+  if(state.lastDate!==todayStr){state.streak++;state.totalDays++;state.lastDate=todayStr}
+  saveState();renderHome();
+}
+
+function nextSim(){simIndex++;renderSimulations()}
+
+/* ============================
+   QUIZ TAB
+   ============================ */
+let quizMode='quiz',quizIndex=0,flashIdx=0;
+function switchQuiz(mode){
+  quizMode=mode;
+  document.querySelectorAll('#quizTabs .inner-tab').forEach((b,i)=>b.classList.toggle('active',['quiz','flash'][i]===mode));
+  document.getElementById('quizArea').style.display=mode==='quiz'?'block':'none';
+  document.getElementById('flashArea').style.display=mode==='flash'?'block':'none';
+  if(mode==='quiz')renderQuiz();else renderFlashcard();
+}
+
+function renderQuiz(){
+  const el=document.getElementById('quizArea');
+  const q=QUIZZES[quizIndex%QUIZZES.length];
+  el.innerHTML=`
+    <div class="card">
+      <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:var(--blue);margin-bottom:12px">Câu ${quizIndex%QUIZZES.length+1}/${QUIZZES.length}</div>
+      <div class="quiz-q">${q.q}</div>
+      ${q.opts.map((o,i)=>`<button class="quiz-opt" onclick="handleQuiz(${i})" id="qopt${i}">${o}</button>`).join('')}
+      <div class="quiz-result" id="quizResult"></div>
+    </div>
+    <button class="btn btn-outline btn-block btn-next" onclick="nextQuiz()">Câu tiếp theo →</button>`;
+}
+
+function handleQuiz(i){
+  const q=QUIZZES[quizIndex%QUIZZES.length];
+  document.querySelectorAll('.quiz-opt').forEach((b,j)=>{
+    b.disabled=true;
+    if(j===q.correct)b.classList.add('correct');
+    if(j===i&&i!==q.correct)b.classList.add('wrong');
+  });
+  const correct=i===q.correct;
+  const pr=PRINCIPLES.find(p=>p.id===q.principle);
+  const res=document.getElementById('quizResult');
+  res.style.background=correct?'#1a3324':'#3b1a1a';
+  res.innerHTML=`<div style="color:${correct?'var(--green)':'var(--red)'}"><strong>${correct?'✅ Chính xác!':'❌ Chưa đúng'}</strong></div>
+  <p style="margin-top:8px;font-size:13px">Nguyên lý #${q.principle}: ${pr?pr.name:''}</p>
+    <div style="margin-top:12px;padding:12px;background:rgba(255,255,255,.5);border-radius:10px">
+      <p style="font-size:13px;font-weight:600;color:var(--accent)">🪞 Câu hỏi phản chiếu:</p>
+      <p style="font-size:14px;margin-top:4px;font-style:italic">${q.reflection}</p>
+    </div>`;
+  res.classList.add('show');
+  if(correct){state.charScore+=3}
+  state.totalExercises++;
+  const todayStr=new Date().toDateString();
+  if(state.lastDate!==todayStr){state.streak++;state.totalDays++;state.lastDate=todayStr}
+  saveState();renderHome();
+}
+
+function nextQuiz(){quizIndex++;renderQuiz()}
+
+function renderFlashcard(){
+  const el=document.getElementById('flashArea');
+  const f=FLASHCARDS[flashIdx%FLASHCARDS.length];
+  el.innerHTML=`
+    <div style="text-align:center;font-size:13px;color:var(--sub);margin-bottom:12px">${flashIdx%FLASHCARDS.length+1} / ${FLASHCARDS.length} — Nhấn để lật</div>
+    <div class="flashcard-container">
+      <div class="flashcard" id="flashcard" onclick="document.getElementById('flashcard').classList.toggle('flipped')">
+        <div class="flash-face flash-front">
+          <div class="flash-label">Tình huống</div>
+          <div class="flash-text">${f.front}</div>
+          <div class="flash-hint">Nhấn để xem đáp án</div>
+        </div>
+        <div class="flash-face flash-back">
+          <div class="flash-label">Cách xử lý</div>
+          <div class="flash-text" style="font-size:14px;white-space:pre-line">${f.back}</div>
+        </div>
+      </div>
+    </div>
+    <div style="display:flex;gap:10px;justify-content:center">
+      <button class="btn btn-outline btn-sm" onclick="prevFlash()">← Trước</button>
+      <button class="btn btn-primary btn-sm" onclick="nextFlash()">Tiếp →</button>
+    </div>`;
+}
+function nextFlash(){flashIdx++;renderFlashcard()}
+function prevFlash(){flashIdx=Math.max(0,flashIdx-1);renderFlashcard()}
+
+/* ============================
+   TRAPS TAB
+   ============================ */
+function renderTraps(){
+  const el=document.getElementById('trapsList');
+  el.innerHTML=TRAPS.map(t=>`
+    <div class="card trap-card">
+      <div class="trap-icon">${t.icon}</div>
+      <div class="trap-title">${t.title}</div>
+      <p style="font-size:14px;margin-bottom:12px">${t.desc}</p>
+      <div class="detail-block"><h4 style="color:var(--red)">⚠️ Vì sao sai?</h4><p>${t.why}</p></div>
+      <div class="detail-block"><h4 style="color:var(--red)">💀 Hậu quả lâu dài</h4><p>${t.consequence}</p></div>
+      <div class="detail-block"><h4 style="color:var(--green)">💚 Cách sửa bằng sự chân thành</h4><p>${t.fix}</p></div>
+    </div>
+  `).join('');
+}
+
+/* ============================
+   INIT
+   ============================ */
+function init(){
+  loadState();
+  renderHome();
+  renderPrinciples();
+  renderHabits();
+  renderSimulations();
+  renderQuiz();
+  renderFlashcard();
+  renderTraps();
+}
+init();
+</script>
+</body>
+</html>
